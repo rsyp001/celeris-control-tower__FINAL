@@ -1,5 +1,7 @@
 # Celeris Planning Control Tower
 
+**Live demo:** https://celeris-planning-control-tower.streamlit.app
+
 **Demand forecasting, anomaly detection and a planning dashboard for Celeris Automobili Industrial.**
 Built for the MKS AI/ML Hackathon, Phase 2 (Team Pursuit4more).
 
@@ -98,7 +100,7 @@ docs/        METHODOLOGY.md, DECISIONS.md, MODEL_VALIDATION.md, cleaning_audit.t
 | | Advanced: intermittent methods, global ML model, rolling-origin backtest with a 19-month horizon | Croston in the backtest; TSB, ADIDA, ETS, Theta in the model comparison; 3 origins |
 | | Expert: launches via Replaces_SKU, EOL, events in the window, P10/P50/P90, coherent forecasts | `src/final.py`, `forecast.parquet`, bottom-up hierarchy |
 | 5 Dashboard | Core: the 5 required views in two parts with shared filters; history and forecast on one timeline | `app/dashboard.py` |
-| | Advanced/Expert: optional views | macro heatmap, what-if, P90 procurement, lifecycle, stockouts and lost sales, exception list, data download (not deployed; steps below) |
+| | Advanced/Expert: optional views | macro heatmap, what-if, P90 procurement, lifecycle, stockouts and lost sales, exception list, data download (deployed on Streamlit Community Cloud) |
 
 ## Model selection and validation
 Final P50 = average of tuned LightGBM and tuned CatBoost. Leaderboard over the three rolling origins (weighted ensembles use leave-one-origin-out weights; the final model is the equal-weight average of the two tuned models):
@@ -140,4 +142,4 @@ Hierarchy accuracy (SKU forecasts summed bottom-up, so every level adds up exact
 * New-launch ramps rest on 6 historical successor pairs; the planned Orion shutdown factor (x0.15) rests on one analogue (the Nexon strike).
 * Differences between the top models are small; the forecast is mainly a strong seasonal model with ordering-cycle awareness (seasonal-history features carry 94% of the model's importance, macro indicators 1.4%).
 * Macro effects are small and their lag structure is unstable, so the what-if view is a sensitivity analysis, not a prediction.
-* The dashboard was tested with Streamlit's automated test harness but has not been deployed.
+* The dashboard is deployed on Streamlit Community Cloud and was also tested with Streamlit's automated test harness.
