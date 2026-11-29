@@ -1,0 +1,178 @@
+
+====================================================================================================
+1. DATE FORMATS AND IMPOSSIBLE DATES
+====================================================================================================
+raw date patterns: {'9999-99': 238281, '9999/99': 1703, 'Mmm 9999': 1689, '9999-99-99': 1672, 'Mmm-9999': 1659, '99/9999': 1623, '99-9999': 1621}
+non-standard format rows: 9967 | clean Date format YYYY-MM: True
+rows with year 2062 in Date: 30
+  Record_ID    Date Year Month      Load_Timestamp
+CEL-0207046 2062-01 2026     1 2026-02-02 02:13:11
+CEL-0243867 2062-01 2026     1 2026-02-02 02:25:16
+CEL-0104515 2062-02 2026     2 2026-03-01 01:21:50
+CEL-0036690 2062-02 2026     2 2026-03-01 02:37:47
+CEL-0110229 2062-02 2026     2 2026-03-01 04:39:34
+clean date range: 2019-01 -> 2026-10
+
+====================================================================================================
+2. REGION / CHANNEL CANONICAL VALUES
+====================================================================================================
+raw Region distinct: 29 | clean: ['Asia Pacific', 'Europe', 'India', 'Latin America', 'Middle East & Africa', 'North America']
+raw Channel distinct: 17 | clean: ['Aftermarket', 'Direct OEM', 'Export', 'Tier-1 Distributor']
+sample raw region variants: ['Middle East & Africa', 'MEA', 'North America', 'North America', 'India', 'Asia Pacific', 'Europe', 'Europe']
+sample raw channel variants: ['Export', 'Direct OEM', 'Tier-1 Distributor', 'Aftermarket', 'Direct OEM', 'Direct OEM', 'Direct OEM', 'Direct OEM']
+
+====================================================================================================
+3. CUSTOMER CANONICALISATION
+====================================================================================================
+raw distinct: 220 -> canonical: 12 | unmatched: 0
+                    raw                canonical
+    Falcon  Gulf Motors       Falcon Gulf Motors
+   Quantu Drive Systems    Quantum Drive Systems
+Alas Mideast Components Atlas Mideast Components
+ Quantum  Drive Systems    Quantum Drive Systems
+Solaris Automotive Inc.       Solaris Automotive
+        Kesrel Mobility         Kestrel Mobility
+
+raw rows joined to clean rows by (Date, SKU, Region): 243624
+
+====================================================================================================
+4. PRICE AND CURRENCY ERRORS (x10, x100, EUR booked as USD)
+====================================================================================================
+clean price_fix classes: {'none': 206743, 'zero': 36352, 'x100': 614, 'eur': 498, 'x10': 385}
+
+[eur] rows: 495
+  Record_ID  Date_c  SKU_ID Region Sales_Channel_clean Unit_Price_USD_raw  Unit_Price_USD_clean Revenue_USD_raw  Revenue_USD_clean
+CEL-0040794 2022-01 CSS-014 Europe          Direct OEM             850.69                955.83         7656.21            8602.47
+CEL-0089099 2022-01 ELA-047 Europe          Direct OEM             473.04                531.51         5676.48            6378.12
+CEL-0052174 2022-01 CSS-044 Europe          Direct OEM             217.15                243.99        22366.45           25130.97
+CEL-0221254 2022-01 THM-022 Europe          Direct OEM             610.98                686.49        32992.92           37070.46
+CEL-0241565 2022-01 THM-071 Europe          Direct OEM              506.7                569.33         36482.4           40991.76
+
+[x10] rows: 384
+  Record_ID  Date_c  SKU_ID Region Sales_Channel_clean Unit_Price_USD_raw  Unit_Price_USD_clean Revenue_USD_raw  Revenue_USD_clean
+CEL-0003481 2021-07 BSS-007  India         Aftermarket             1334.8                133.48         12013.2            1201.32
+CEL-0083375 2021-07 ELA-034  India         Aftermarket            22327.0               2232.70         44654.0           37955.90
+CEL-0165411 2021-07 PMP-059  India         Aftermarket             3783.2                378.32         22699.2            2269.92
+CEL-0127411 2021-07 HYD-055  India         Aftermarket            10839.9               1083.99         65039.4            6503.94
+CEL-0219256 2021-07 THM-017  India         Aftermarket             4767.7                476.77         38141.6            3814.16
+
+[x100] rows: 612
+  Record_ID  Date_c  SKU_ID        Region Sales_Channel_clean Unit_Price_USD_raw  Unit_Price_USD_clean Revenue_USD_raw  Revenue_USD_clean
+CEL-0136542 2019-01 HYD-078        Europe  Tier-1 Distributor            67308.0                673.08       102981.24          102981.24
+CEL-0025988 2019-01 BSS-064         India          Direct OEM            26173.0                261.73        12563.04           12563.04
+CEL-0037849 2019-01 CSS-006 Latin America          Direct OEM            20146.0                201.46         36262.8           36262.80
+CEL-0113646 2019-01 HYD-020         India  Tier-1 Distributor            68443.0                684.43        80762.74           80762.74
+CEL-0013893 2019-01 BSS-033        Europe  Tier-1 Distributor            35946.0                359.46         30554.1           30554.10
+EUR rows -> regions: ['Europe'] | channels: ['Direct OEM'] | months: 2022-01 .. 2022-03 | raw/clean price ratio median: 0.890
+
+====================================================================================================
+5. UNIT AND REVENUE MISMATCHES
+====================================================================================================
+raw rows where Units x Price != Revenue (>1%): 1591 of 204846
+clean rows where Units x Price != Revenue (>0.02): 0 of 244261
+clean units_source: {'raw': 240612, 'recovered_from_revenue': 2545, 'zero_inferred': 667, 'unknown': 331, 'units_x10': 293, 'units_x100': 75, 'stockout_file_shipped': 69}
+
+[units_x10] sample
+  Record_ID  Date_c  SKU_ID        Region units_source Units_Sold_raw  Units_Sold_clean Revenue_USD_raw  Revenue_USD_clean
+CEL-0094177 2019-01 ELA-062  Asia Pacific    units_x10            790              79.0        66897.99           66897.99
+CEL-0075665 2019-01 ELA-012 North America    units_x10            190              19.0        36769.18           36769.18
+CEL-0243010 2019-02 THM-074 Latin America    units_x10            400              40.0         21173.6           21173.60
+CEL-0026611 2019-02 BSS-066        Europe    units_x10            750              75.0        47559.75           47559.75
+CEL-0016093 2019-05 BSS-039 North America    units_x10            740              74.0        55427.48           55427.48
+
+[units_x100] sample
+  Record_ID  Date_c  SKU_ID        Region units_source Units_Sold_raw  Units_Sold_clean Revenue_USD_raw  Revenue_USD_clean
+CEL-0030551 2019-01 BSS-076  Asia Pacific   units_x100          9,600              96.0        21719.04           21719.04
+CEL-0236424 2019-07 THM-056        Europe   units_x100           8200              82.0        71695.88           71695.88
+CEL-0211798 2019-08 PTC-084 Latin America   units_x100           4500              45.0         35171.1           35171.10
+CEL-0077207 2020-01 ELA-018         India   units_x100          3,100              31.0        29184.02           29184.02
+CEL-0001692 2020-02 BSS-004        Europe   units_x100         15,100             151.0        56259.58           56259.58
+
+[recovered_from_revenue] sample
+  Record_ID  Date_c  SKU_ID        Region           units_source Units_Sold_raw  Units_Sold_clean Revenue_USD_raw  Revenue_USD_clean
+CEL-0234056 2019-01 THM-049 Latin America recovered_from_revenue            NaN             116.0        55676.52           55676.52
+CEL-0004847 2019-01 BSS-010        Europe recovered_from_revenue            NaN              81.0        30734.64           30734.64
+CEL-0050823 2019-01 CSS-041         India recovered_from_revenue            NaN              25.0         9640.75            9640.75
+CEL-0086701 2019-01 ELA-042        Europe recovered_from_revenue            NaN              45.0         70727.4           70727.40
+CEL-0020743 2019-01 BSS-051  Asia Pacific recovered_from_revenue            NaN              36.0        11630.16           11630.16
+
+negative raw units: 491
+  Record_ID  Date_c  SKU_ID        Region Units_Sold Revenue_USD
+CEL-0068562 2019-01 CSS-084 North America        -35     -7385.0
+CEL-0047001 2019-01 CSS-030         India        -59   -21426.44
+CEL-0161439 2019-01 PMP-050 North America        -79   -38211.51
+CEL-0235054 2019-01 THM-051        Europe        -84    -83185.2
+CEL-0086795 2019-01 ELA-042 Latin America        -44   -69155.68
+
+====================================================================================================
+6. INDIA 2021 SHIPPED vs UNITS MISMATCH
+====================================================================================================
+raw train units (as parsed) != stockout Shipped_Units, all regions: 62 | India Jul-Dec 2021 block: 44
+India block median raw/shipped ratio: 0.103
+other mismatches by clean units_source: {'raw': 14, 'units_x100': 3, 'units_x10': 1}
+ Date_c  SKU_ID Region  train_units_raw  Shipped_Units  clean_units
+2021-07 ELA-034  India              2.0             17         17.0
+2021-07 ELA-056  India              4.0             35         35.0
+2021-07 PTC-057  India            280.0             28         28.0
+2021-07 ELA-076  India              3.0             34         34.0
+2021-07 ELA-014  India              2.0             18         18.0
+after cleaning: rows where clean units != Shipped_Units: 0 of 5786
+
+====================================================================================================
+7. DUPLICATES AND REPEATED Record_IDs
+====================================================================================================
+raw exact duplicate rows: 2946 | repeated Record_ID rows (beyond first): 3682
+Record_IDs with DIFFERENT content across loads: 736
+  Record_ID    Date Units_Sold Unit_Price_USD      Load_Timestamp
+CEL-0000068 2024-08        131         734.86 2024-09-01 05:52:30
+CEL-0000068 2024-08        105         734.86 2024-09-22 05:52:30
+CEL-0000260 2024-12         58         734.86 2025-01-03 03:29:51
+CEL-0000260 2024-12         81         734.86 2025-01-12 03:29:51
+CEL-0000331 2023-01         27         715.82 2023-02-03 05:00:25
+CEL-0000331 2023-01         44         715.82 2023-02-26 05:00:25
+clean duplicate keys (Date,SKU,Region): 0
+
+====================================================================================================
+8. MISSING ROWS / UNITS KEPT AS MISSING (NOT ZERO)
+====================================================================================================
+clean rows with unknown Units (NaN): 331 | clean zero-unit rows: 36059
+{'2023-05': 113, '2023-04': 110, '2023-03': 108} <- months with most unknown units
+panel months with NO ERP row (missing row, kept NaN not 0): 930 | of those with Units_Observed == 0: 0
+   Date  SKU_ID        Region  Units_Sold  Revenue_USD units_source
+2023-03 BSS-001 Latin America         NaN          NaN      unknown
+2023-04 BSS-001 Latin America         NaN          NaN      unknown
+2023-05 BSS-001 Latin America         NaN          NaN      unknown
+2023-03 BSS-003 Latin America         NaN          NaN      unknown
+2023-05 BSS-003 Latin America         NaN          NaN      unknown
+
+====================================================================================================
+9. MACRO FIXES
+====================================================================================================
+raw duplicate months: 1 | raw nulls: 5 | clean nulls: 0 | clean rows: 113 unique months: 113
+raw 2022-06 rows:
+   Date  ISM_Manufacturing_PMI  Auto_Production_YoY_Pct  New_Vehicle_Orders_Index
+2022-06                   53.9                      3.2                     102.9
+2022-06                   52.7                      3.2                     104.3
+clean 2022-06:
+   Date  ISM_Manufacturing_PMI  Auto_Production_YoY_Pct  New_Vehicle_Orders_Index
+2022-06                   52.7                      3.2                     104.3
+raw PMI min row: ['2023-05', np.float64(4.79)] -> clean: [47.9]
+raw Auto_Production_YoY_Pct 2019 (first 4): [-0.015, -0.023, -0.032, -0.019] -> clean: [-1.5, -2.3, -3.2, -1.9]
+
+====================================================================================================
+10. SKU FORMAT AND TEST KEYS
+====================================================================================================
+clean SKU_ID matches [FamilyCode]-[NNN]: True | test: True | distinct clean SKUs: 598
+test rows: 58219 | submission rows: 58219 | keys identical: True | Date format identical to sample_submission: True | column names identical: True
+
+====================================================================================================
+11. BEFORE/AFTER PROFILE OF EVERY FILE (data_quality_report.json)
+====================================================================================================
+                   file  rows_before  rows_after  null_cells_before  null_cells_after  duplicate_rows_before  duplicate_keys_after
+              train.csv       248248      244592               6945               662                   2946                     0
+               test.csv        58219       58219                  0                 0                      0                     0
+   macro_indicators.csv          114         113                  5                 0                      0                     0
+         sku_master.csv          601         601               1184              1776                      0                     0
+    events_calendar.csv           68          68                  1                 1                      0                     0
+inventory_stockouts.csv         5830        5830                  0                 0                      0                     0
+  sample_submission.csv            5           5                  0                 0                      0                     0

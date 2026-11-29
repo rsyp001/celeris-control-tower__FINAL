@@ -1,0 +1,13 @@
+{
+  "rule": "flag when >=8 consecutive zero months after >12 non-zero months",
+  "series_months_evaluated": 178228,
+  "flagged": 15,
+  "true_positive": 15,
+  "false_positive": 0,
+  "precision": 1.0,
+  "false_negative_vs_truth": 108,
+  "recall_vs_truth": 0.12195121951219512,
+  "series_ever_flagged": 4,
+  "series_flagged_with_6m_future": 4,
+  "series_stayed_zero_6m": 4
+}

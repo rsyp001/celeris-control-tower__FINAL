@@ -1,0 +1,12 @@
+{
+  "best_params": {
+    "depth": 4,
+    "learning_rate": 0.12022916109392763,
+    "l2_leaf_reg": 15.784978268047158,
+    "iterations": 411
+  },
+  "best_val_wape": 0.2962171416994315,
+  "default_val_wape": 0.30246813219257884,
+  "n_trials": 6,
+  "seconds": 612
+}

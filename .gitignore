@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/exp/
+data/clean/panel.parquet
+nohup.out
+catboost_info/
+backup/
+submission_backup.csv

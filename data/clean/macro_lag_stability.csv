@@ -1,0 +1,9 @@
+indicator,lag_early,corr_early,lag_late,corr_late
+ISM_Manufacturing_PMI,12,-0.68,2,0.92
+Auto_Production_YoY_Pct,2,0.76,2,0.36
+Vehicle_Inventory_Days,2,0.72,8,0.95
+Raw_Material_Cost_Index,6,-0.66,6,0.69
+New_Vehicle_Orders_Index,12,-0.67,5,0.97
+Industrial_Util_Rate_Pct,4,-0.56,2,0.96
+Fuel_Price_Index,0,-0.57,0,-0.8
+EV_Adoption_Index,9,0.62,0,0.84

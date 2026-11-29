@@ -1,0 +1,18 @@
+model,family,WAPE,Bias
+CatBoost MAE (150k rows),boosting,0.2845,0.0277
+LightGBM L1 (WAPE objective),boosting,0.2892,0.0372
+XGBoost MAE,boosting,0.2955,0.0583
+Random Forest,bagging,0.2983,0.0624
+LightGBM Poisson,boosting,0.2988,0.0784
+LightGBM Tweedie,boosting,0.2994,0.0778
+XGBoost Tweedie,boosting,0.2996,0.0737
+ExtraTrees,bagging,0.3,0.0631
+LightGBM Huber,boosting,0.3045,0.0828
+LightGBM L2,boosting,0.3104,0.0936
+Seasonal naive,baseline,0.3482,
+AutoETS,statistical,0.3629,0.0737
+AdaBoost,boosting,0.4009,0.236
+Ridge regression,linear,0.4335,0.1013
+AutoTheta,statistical,0.4446,0.1148
+TSB (intermittent),statistical,0.4979,0.0309
+ADIDA (intermittent),statistical,0.5001,0.0433

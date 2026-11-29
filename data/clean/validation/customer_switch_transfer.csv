@@ -1,0 +1,24 @@
+SKU_ID,Region,switch_month,from_customer,to_customer,units_6m_before,units_6m_after,ratio_after_before
+BSS-001,Asia Pacific,2022-09,Helios Auto Parts,Crestline Manufacturing,447,261,0.58
+BSS-024,Asia Pacific,2024-04,Solaris Automotive,Meridian Assembly,239,509,2.13
+BSS-081,North America,2025-01,Nexon Motor Group,Apex Tier One,306,171,0.56
+CSS-066,Latin America,2024-12,Helios Auto Parts,Apex Tier One,187,213,1.14
+CSS-085,India,2022-07,Crestline Manufacturing,Helios Auto Parts,144,150,1.04
+ELA-023,Europe,2024-11,Apex Tier One,Quantum Drive Systems,145,211,1.46
+ELA-063,India,2024-06,Quantum Drive Systems,Apex Tier One,48,68,1.42
+HYD-001,Asia Pacific,2024-05,Meridian Assembly,Orion Driveline,72,157,2.18
+HYD-009,Europe,2024-05,Nexon Motor Group,Apex Tier One,205,205,1.0
+HYD-013,North America,2022-10,Nexon Motor Group,Crestline Manufacturing,209,154,0.74
+HYD-055,Asia Pacific,2022-09,Orion Driveline,Helios Auto Parts,123,241,1.96
+HYD-059,India,2024-10,Crestline Manufacturing,Vantara Auto,88,221,2.51
+PMP-015,Europe,2025-04,Crestline Manufacturing,Apex Tier One,576,361,0.63
+PMP-032,Europe,2023-09,Solaris Automotive,Quantum Drive Systems,229,422,1.84
+PMP-047,North America,2023-01,Vantara Auto,Solaris Automotive,614,383,0.62
+PMP-074,Latin America,2023-12,Orion Driveline,Apex Tier One,204,236,1.16
+PTC-034,India,2024-05,Nexon Motor Group,Meridian Assembly,340,353,1.04
+PTC-050,Europe,2025-05,Helios Auto Parts,Quantum Drive Systems,271,143,0.53
+THM-003,Latin America,2025-01,Meridian Assembly,Solaris Automotive,75,121,1.61
+THM-017,Europe,2023-01,Solaris Automotive,Nexon Motor Group,163,354,2.17
+THM-020,India,2025-01,Orion Driveline,Crestline Manufacturing,572,382,0.67
+THM-026,Latin America,2023-05,Vantara Auto,Quantum Drive Systems,380,614,1.62
+THM-047,India,2025-01,Apex Tier One,Helios Auto Parts,189,332,1.76

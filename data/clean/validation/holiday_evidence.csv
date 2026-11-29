@@ -1,0 +1,30 @@
+Event_ID,Scope,Start,End,effect_ratio,Description
+EV-002,Region: Asia Pacific,2019-02,2019-02,0.85,Lunar New Year holiday period
+EV-004,Region: North America,2019-07,2019-07,0.847,North American summer retooling weeks
+EV-005,Region: Europe,2019-08,2019-08,0.726,European summer plant shutdowns
+EV-008,Region: Asia Pacific,2020-01,2020-02,0.828,Lunar New Year holiday period
+EV-015,Region: North America,2020-07,2020-07,0.668,North American summer retooling weeks
+EV-016,Region: Europe,2020-08,2020-08,0.663,European summer plant shutdowns
+EV-018,Region: Asia Pacific,2021-02,2021-02,0.86,Lunar New Year holiday period
+EV-021,Region: North America,2021-07,2021-07,0.985,North American summer retooling weeks
+EV-022,Region: Europe,2021-08,2021-08,0.746,European summer plant shutdowns
+EV-025,Region: Asia Pacific,2022-02,2022-02,0.857,Lunar New Year holiday period
+EV-026,Region: Middle East & Africa,2022-04,2022-05,0.835,Ramadan
+EV-028,Region: North America,2022-07,2022-07,0.82,North American summer retooling weeks
+EV-029,Region: Europe,2022-08,2022-08,0.728,European summer plant shutdowns
+EV-032,Region: Asia Pacific,2023-01,2023-01,0.648,Lunar New Year holiday period
+EV-034,Region: Middle East & Africa,2023-03,2023-04,1.005,Ramadan
+EV-036,Region: North America,2023-07,2023-07,0.895,North American summer retooling weeks
+EV-037,Region: Europe,2023-08,2023-08,0.767,European summer plant shutdowns
+EV-041,Region: Asia Pacific,2024-02,2024-02,0.865,Lunar New Year holiday period
+EV-042,Region: Middle East & Africa,2024-03,2024-04,1.106,Ramadan
+EV-044,Region: North America,2024-07,2024-07,0.85,North American summer retooling weeks
+EV-045,Region: Europe,2024-08,2024-08,0.793,European summer plant shutdowns
+EV-047,Region: Asia Pacific,2025-01,2025-02,1.003,Lunar New Year holiday period
+EV-049,Region: Middle East & Africa,2025-03,2025-03,0.829,Ramadan
+EV-050,Region: North America,2025-07,2025-07,0.861,North American summer retooling weeks
+EV-051,Region: Europe,2025-08,2025-08,0.771,European summer plant shutdowns
+EV-054,Region: Asia Pacific,2026-02,2026-02,0.863,Lunar New Year holiday period
+EV-055,Region: Middle East & Africa,2026-02,2026-03,0.92,Ramadan
+EV-056,Region: North America,2026-07,2026-07,0.875,North American summer retooling weeks
+EV-057,Region: Europe,2026-08,2026-08,0.774,European summer plant shutdowns

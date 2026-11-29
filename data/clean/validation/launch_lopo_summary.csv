@@ -1,0 +1,4 @@
+method,mean_wape,median_wape,n_pairs,months
+flat = predecessor rate,0.5951091983800753,0.4082528966091653,6,72
+ramp curve (leave-one-pair-out),0.5065657630855578,0.3891009606201261,6,72
+zero,1.0,1.0,6,72

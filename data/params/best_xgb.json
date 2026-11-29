@@ -1,0 +1,16 @@
+{
+  "best_params": {
+    "max_depth": 7,
+    "eta": 0.046345698514348964,
+    "subsample": 0.579634449005497,
+    "colsample_bytree": 0.6727831582390367,
+    "min_child_weight": 54,
+    "reg_lambda": 29.36652716937357,
+    "reg_alpha": 3.9049555708654977,
+    "n_estimators": 286
+  },
+  "best_val_wape": 0.29186718609532003,
+  "default_val_wape": 0.29421162622390995,
+  "n_trials": 20,
+  "seconds": 457
+}

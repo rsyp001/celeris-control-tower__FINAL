@@ -1,0 +1,67 @@
+feature,gain_share,group
+sl3,0.3133720703437022,Seasonal history
+sl_mean,0.3050914278735543,Seasonal history
+sl1,0.21352050158234764,Seasonal history
+sl2,0.06673615287805185,Seasonal history
+sl1m,0.016931802338233968,Seasonal history
+sprof,0.012346189826048454,Seasonal history
+age,0.007027626398039679,Lifecycle
+gprof,0.0050286588890579905,Seasonal history
+gyoy,0.0049015780119688246,Growth trend
+fam,0.004524045844748702,Static attributes
+tidx,0.004166581385465029,Growth trend
+pt,0.004126238671893887,Static attributes
+nz12,0.0030194601893391367,Recent level / orders
+m24,0.002920496727152351,Recent level / orders
+mnz12,0.0029032189297188648,Recent level / orders
+h,0.0027085466125813733,Horizon
+on_cycle,0.0024356381387896416,Ordering cycle
+log_scale,0.0021217089103708455,Recent level / orders
+sd12,0.0013919522282336812,Recent level / orders
+chan,0.0013385138479016445,Static attributes
+month,0.0013346137294346111,Seasonal history
+mac_EV_Ado_0,0.0012670226893566245,Macro indicators
+cust,0.0012199083664981745,Static attributes
+reg,0.001212886567424839,Static attributes
+mnz3,0.0011495034502526512,Recent level / orders
+mac_Fuel_P_3,0.0008776753423718289,Macro indicators
+mac_New_Ve_3,0.0008626669907508951,Macro indicators
+mac_ISM_Ma_3,0.000841328556521801,Macro indicators
+mnz6,0.0008049746063273768,Recent level / orders
+sl1p,0.0007100829256590283,Seasonal history
+mac_Indust_0,0.0006644708956412589,Macro indicators
+mac_Vehicl_6,0.0006626218351727207,Macro indicators
+mac_Raw_Ma_6,0.0006614879150938354,Macro indicators
+mac_Auto_P_0,0.0006402315647533707,Macro indicators
+mac_Raw_Ma_0,0.0006197030465638283,Macro indicators
+mac_Indust_3,0.000581260397216895,Macro indicators
+mac_Fuel_P_6,0.0005454220407028208,Macro indicators
+mac_New_Ve_6,0.0005333636873118356,Macro indicators
+mac_Auto_P_3,0.0005100163169003629,Macro indicators
+mac_ev_lvl,0.0005083326719112614,Macro indicators
+mac_pmi_lvl,0.00043588003535075616,Macro indicators
+lastnz_val,0.0004333787281443517,Recent level / orders
+mac_EV_Ado_3,0.00043252183820264277,Macro indicators
+mac_EV_Ado_6,0.0003990977390554509,Macro indicators
+mac_Fuel_P_0,0.000391043964869089,Macro indicators
+m6,0.0003900982814320827,Recent level / orders
+size,0.00038123755000839737,Static attributes
+g3,0.0003781235847882245,Growth trend
+mac_Vehicl_0,0.0003344534392292959,Macro indicators
+mac_Auto_P_6,0.0003335829875026266,Macro indicators
+mac_ISM_Ma_6,0.00032159447576460623,Macro indicators
+mac_New_Ve_0,0.00029393562733624816,Macro indicators
+mac_Vehicl_3,0.0002895612479696707,Macro indicators
+post_dip,0.0002843689266952248,Events
+mac_ISM_Ma_0,0.00028265893466241683,Macro indicators
+mac_Raw_Ma_3,0.00027680888590178365,Macro indicators
+cyc,0.000264360296815419,Ordering cycle
+m3,0.0002275007129077108,Recent level / orders
+trend,0.0002263511311194024,Recent level / orders
+to_eol,0.0002038976049259626,Lifecycle
+mac_Indust_6,0.00017913961979880834,Macro indicators
+y0,0.00014698694809515205,Recent level / orders
+y1,0.0001315282513632365,Recent level / orders
+early_buy,5.189427182735543e-05,Events
+since_order,4.891271635468195e-05,Ordering cycle
+y2,4.109897681330349e-05,Recent level / orders

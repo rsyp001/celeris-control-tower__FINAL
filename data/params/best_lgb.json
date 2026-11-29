@@ -1,0 +1,17 @@
+{
+  "best_params": {
+    "num_leaves": 33,
+    "learning_rate": 0.08582708919892776,
+    "min_data_in_leaf": 91,
+    "feature_fraction": 0.6797864637137838,
+    "bagging_fraction": 0.6222127960008014,
+    "lambda_l1": 1.5896958364551972,
+    "lambda_l2": 3.3112542349291543,
+    "max_bin": 63,
+    "n_estimators": 229
+  },
+  "best_val_wape": 0.2910949291252687,
+  "default_val_wape": 0.29212394243934414,
+  "n_trials": 19,
+  "seconds": 616
+}

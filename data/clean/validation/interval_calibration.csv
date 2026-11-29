@@ -1,0 +1,4 @@
+scheme,coverage_all,coverage_heldout,pinball_P10,pinball_P90,pinball_P50
+raw quantile models,0.7756,0.8042,0.0542,0.0783,0.1407
+conformal per horizon bucket (current),0.8206,0.8249,0.0534,0.0783,0.1407
+conformal per bucket x family,0.8208,0.8254,0.0532,0.0784,0.1407

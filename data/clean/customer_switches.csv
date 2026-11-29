@@ -1,0 +1,24 @@
+SKU_ID,Region,Date,from_customer,to_customer
+BSS-001,Asia Pacific,2022-09,Helios Auto Parts,Crestline Manufacturing
+BSS-024,Asia Pacific,2024-04,Solaris Automotive,Meridian Assembly
+BSS-081,North America,2025-01,Nexon Motor Group,Apex Tier One
+CSS-066,Latin America,2024-12,Helios Auto Parts,Apex Tier One
+CSS-085,India,2022-07,Crestline Manufacturing,Helios Auto Parts
+ELA-023,Europe,2024-11,Apex Tier One,Quantum Drive Systems
+ELA-063,India,2024-06,Quantum Drive Systems,Apex Tier One
+HYD-001,Asia Pacific,2024-05,Meridian Assembly,Orion Driveline
+HYD-009,Europe,2024-05,Nexon Motor Group,Apex Tier One
+HYD-013,North America,2022-10,Nexon Motor Group,Crestline Manufacturing
+HYD-055,Asia Pacific,2022-09,Orion Driveline,Helios Auto Parts
+HYD-059,India,2024-10,Crestline Manufacturing,Vantara Auto
+PMP-015,Europe,2025-04,Crestline Manufacturing,Apex Tier One
+PMP-032,Europe,2023-09,Solaris Automotive,Quantum Drive Systems
+PMP-047,North America,2023-01,Vantara Auto,Solaris Automotive
+PMP-074,Latin America,2023-12,Orion Driveline,Apex Tier One
+PTC-034,India,2024-05,Nexon Motor Group,Meridian Assembly
+PTC-050,Europe,2025-05,Helios Auto Parts,Quantum Drive Systems
+THM-003,Latin America,2025-01,Meridian Assembly,Solaris Automotive
+THM-017,Europe,2023-01,Solaris Automotive,Nexon Motor Group
+THM-020,India,2025-01,Orion Driveline,Crestline Manufacturing
+THM-026,Latin America,2023-05,Vantara Auto,Quantum Drive Systems
+THM-047,India,2025-01,Apex Tier One,Helios Auto Parts

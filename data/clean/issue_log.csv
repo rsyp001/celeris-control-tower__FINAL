@@ -1,0 +1,35 @@
+file,issue_type,rows_affected,action,severity,note
+sku_master.csv,Business_Unit inconsistent within family,1,Set to the family's majority BU (matches transactions),medium,PMP-004
+macro_indicators.csv,Duplicate month,1,Kept version closest to neighbour average,medium,2022-06
+macro_indicators.csv,Unit error (fraction vs percent),12,x100,medium,Auto_Production_YoY_Pct 2019
+macro_indicators.csv,Implausible value (decimal typo),1,x10,high,PMI 4.79 -> 47.9
+macro_indicators.csv,Missing value,5,Linear interpolation,medium,
+train.csv,Exact duplicate row,2946,Dropped,high,
+train.csv,Repeated Record_ID (re-load),736,Kept latest Load_Timestamp (rule 2),high,
+train.csv,Non-standard date format,9821,Parsed and normalised to YYYY-MM,medium,
+train.csv,"Impossible Date (year typo, e.g. 2062)",30,Recovered from Year/Month (Date is in the future of its Load_Timestamp),high,
+train.csv,Year/Month disagree with Date,246,Rebuilt from Date (rule 1),medium,
+train.csv,Malformed SKU_ID,3683,"Upper-cased, padded, hyphenated",medium,
+train.csv,Inconsistent Region label,6117,Mapped to 6 canonical regions,medium,
+train.csv,Inconsistent Sales_Channel label,3683,Mapped to 4 canonical channels,medium,
+train.csv,Customer name variant/typo,2455,Fuzzy-matched to 12 canonical customers,medium,
+train.csv,Missing Product_Family,1228,Filled from sku_master,medium,
+train.csv,Missing SKU_Description,982,Filled from sku_master,medium,
+train.csv,Units with thousands separator (text),44,Parsed to number,medium,
+train.csv,Negative units,491,Sign error -> absolute value (magnitudes match normal orders),high,
+train.csv,"Missing Region, inferred from SKU+Customer+Channel",942,Region assigned when unique,medium,
+train.csv,Price x10 (decimal slip),385,Price := list price; revenue corrected,high,
+train.csv,Price x100 (cents/unit slip),614,Price := list price,high,
+train.csv,"Price & revenue in EUR (Europe/Direct OEM, 2022-Q1)",498,Converted to USD (/0.89),high,"regions=['Europe'], channels=['Direct OEM']"
+train.csv,Missing price (0) with units > 0,295,Price := list price,medium,
+train.csv,Units inflated x10 (revenue consistent),293,Units := Revenue / list price,high,
+train.csv,Units inflated x100 (revenue consistent),75,Units := Revenue / list price,high,
+train.csv,Revenue inflated x10 (units plausible),425,Revenue := units x list price,high,
+train.csv,Units x price != revenue (unexplained),143,Kept units; revenue recomputed,medium,
+train.csv,"Missing units, recovered from revenue/price",2545,Units := Revenue / list price,medium,
+train.csv,Missing/'-' units with price=0 & revenue=0,667,"Interpreted as 0 (no order, rule 3)",medium,
+train.csv,"Units unknown (units, revenue both missing)",332,"Kept as missing (NaN), not 0",high,
+train.csv,Master data contradicts transactions (launch/EOL),1,Master launch date overridden by first observed sale,medium,BSS-018
+train.csv vs inventory_stockouts.csv,Units_Sold disagrees with Shipped_Units,42,Units := Shipped_Units,high,['India'] 2021-07..2021-12 (train ~10% of shipped)
+train.csv vs inventory_stockouts.csv,Unknown units filled from stockout file,1,Units := Shipped_Units,medium,
+train.csv vs inventory_stockouts.csv,Stockout month missing from train,26,Row added from stockout file,medium,
